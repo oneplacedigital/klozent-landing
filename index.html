@@ -7,134 +7,43 @@
 <meta name="description" content="Klozent is the AI-powered CRM that auto-converts leads, runs WhatsApp follow-ups, and closes deals on autopilot. Built for fast-growing sales teams worldwide.">
 <meta property="og:title" content="Klozent — The AI CRM That Closes For You">
 <meta property="og:description" content="Auto lead conversion, WhatsApp automation, and an AI that closes — all in one CRM.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://klozent.ai">
+<link rel="icon" href="/klozent-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#070B16; --bg2:#0B1120; --card:#101a30; --line:rgba(255,255,255,.08);
-    --blue:#2563EB; --blue2:#3B82F6; --cyan:#22D3EE;
-    --text:#EAF0FB; --muted:#9AA8C2; --muted2:#6B7894;
-    --grad:linear-gradient(135deg,#2563EB 0%,#1D4ED8 55%,#22D3EE 100%);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3,.brandtype{font-family:Poppins,Inter,sans-serif}
-  a{text-decoration:none;color:inherit}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:Poppins,sans-serif;font-weight:600;font-size:15px;padding:14px 26px;border-radius:12px;cursor:pointer;border:0;transition:transform .15s ease,box-shadow .15s ease}
-  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 28px rgba(37,99,235,.35)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(37,99,235,.5)}
-  .btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
-  .btn-ghost:hover{background:rgba(255,255,255,.1)}
-  .btn-wa{background:#25D366;color:#0A2A14}
-  .btn-wa:hover{transform:translateY(-2px)}
-
-  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{display:flex;align-items:center;gap:12px}
-  .logo .mark{width:40px;height:40px;border-radius:11px;background:var(--grad);position:relative;flex:0 0 auto}
-  .logo .mark svg{position:absolute;inset:0}
-  .logo .brandtype{font-weight:700;font-size:23px;letter-spacing:-.5px}
-  .navlinks{display:flex;gap:34px;align-items:center}
-  .navlinks a{color:var(--muted);font-size:15px;font-weight:500;transition:color .15s}
-  .navlinks a:hover{color:var(--text)}
-  @media(max-width:860px){.navlinks{display:none}}
-
-  .hero{position:relative;padding:90px 0 80px;text-align:center}
-  .hero::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:760px;height:520px;background:radial-gradient(circle,rgba(37,99,235,.30),transparent 62%);filter:blur(20px);z-index:0}
-  .hero .wrap{position:relative;z-index:1}
-  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#bcd2ff;background:rgba(37,99,235,.14);border:1px solid rgba(59,130,246,.34);padding:7px 16px;border-radius:999px;margin-bottom:26px}
-  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-  .hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:22px}
-  .hero h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p.sub{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:660px;margin:0 auto 38px}
-  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .micro{margin-top:18px;font-size:13px;color:var(--muted2)}
-
-  .logos{padding:38px 0 8px;text-align:center}
-  .logos p{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:18px}
-  .logos .row{display:flex;gap:42px;justify-content:center;flex-wrap:wrap;opacity:.6;font-family:Poppins;font-weight:700;font-size:19px;color:var(--muted)}
-
-  section.block{padding:84px 0}
-  .eyebrow{text-align:center;color:var(--blue2);font-weight:600;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
-  .h2{text-align:center;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-1px;margin-bottom:16px}
-  .lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 52px;font-size:17px}
-
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:900px){.grid{grid-template-columns:1fr}}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .18s ease,border-color .18s}
-  .feat:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.4)}
-  .feat .ico{width:50px;height:50px;border-radius:13px;background:rgba(37,99,235,.16);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:24px}
-  .feat h3{font-size:20px;font-weight:600;margin-bottom:10px}
-  .feat p{color:var(--muted);font-size:15px}
-
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
-  @media(max-width:900px){.steps{grid-template-columns:1fr}}
-  .step{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:32px 28px}
-  .step .n{font-family:Poppins;font-weight:800;font-size:15px;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-  .step h3{font-size:19px;font-weight:600;margin-bottom:9px}
-  .step p{color:var(--muted);font-size:15px}
-
-  .cta{margin:30px auto 90px;max-width:1100px;background:var(--grad);border-radius:28px;padding:64px 32px;text-align:center;position:relative;overflow:hidden}
-  .cta h2{font-size:clamp(28px,4vw,44px);font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:14px}
-  .cta p{color:rgba(255,255,255,.9);font-size:18px;max-width:540px;margin:0 auto 30px}
-  .cta .btn-primary{background:#fff;color:#1D4ED8}
-  .cta .btn-ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
-
-  footer{border-top:1px solid var(--line);padding:46px 0}
-  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;color:var(--muted2);font-size:14px}
-  .foot a{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <div class="logo">
-      <span class="mark">
-        <svg width="40" height="40" viewBox="0 0 120 120" fill="none">
-          <g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="42" y1="34" x2="42" y2="86"/>
-            <line x1="42" y1="62" x2="80" y2="34"/>
-            <line x1="42" y1="58" x2="80" y2="86"/>
-          </g>
-          <path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/>
-        </svg>
-      </span>
+    <a class="logo" href="/">
+      <span class="mark"><svg width="40" height="40" viewBox="0 0 120 120" fill="none"><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/></g><path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/></svg></span>
       <span class="brandtype">Klozent</span>
-    </div>
+    </a>
     <nav class="navlinks">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#why">Why Klozent</a>
-      <a href="#demo" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Book a demo</a>
+      <a href="/features.html">Features</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/contact.html" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Book a demo</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
+<section class="page-hero" style="padding-bottom:50px">
   <div class="wrap">
     <span class="pill"><span class="dot"></span> AI-first CRM · Auto lead conversion · WhatsApp built in</span>
-    <h1>The AI CRM that<br><span class="accent">closes for you.</span></h1>
-    <p class="sub">Klozent captures every lead, follows up on WhatsApp automatically, and moves deals down the pipeline — so your team sells while the AI does the chasing.</p>
+    <h1 class="title">The AI CRM that<br><span class="accent">closes for you.</span></h1>
+    <p class="subtitle">Klozent captures every lead, follows up on WhatsApp automatically, and moves deals down the pipeline — so your team sells while the AI does the chasing.</p>
     <div class="cta-row">
-      <a href="#demo" class="btn btn-primary">Book a free demo →</a>
-      <a href="#features" class="btn btn-ghost">See how it works</a>
+      <a href="/contact.html" class="btn btn-primary">Book a free demo →</a>
+      <a href="/features.html" class="btn btn-ghost">See how it works</a>
     </div>
     <p class="micro">No credit card to start · Set up in minutes · Works in any market</p>
   </div>
 </section>
-
-<div class="logos">
-  <div class="wrap">
-    <p>Built for modern sales teams</p>
-    <div class="row"><span>Agencies</span><span>SaaS</span><span>Real Estate</span><span>EdTech</span><span>D2C</span></div>
-  </div>
-</div>
 
 <section class="block" id="features">
   <div class="wrap">
@@ -142,36 +51,12 @@
     <h2 class="h2">One CRM. Every lead, closed.</h2>
     <p class="lead">Stop losing deals to slow follow-up. Klozent automates the work that actually wins business.</p>
     <div class="grid">
-      <div class="feat">
-        <div class="ico">⚡</div>
-        <h3>Auto lead conversion</h3>
-        <p>Leads from your ads, forms, and site flow in via API and get qualified, scored, and routed instantly — no manual entry, no cold leads going stale.</p>
-      </div>
-      <div class="feat">
-        <div class="ico">💬</div>
-        <h3>WhatsApp automation</h3>
-        <p>Trigger instant WhatsApp replies, drip follow-ups, and reminders. Meet buyers on the channel they actually open — automatically.</p>
-      </div>
-      <div class="feat">
-        <div class="ico">🤖</div>
-        <h3>AI that closes</h3>
-        <p>The AI drafts replies, suggests the next best action, and nudges deals forward 24/7 so nothing slips through the cracks.</p>
-      </div>
-      <div class="feat">
-        <div class="ico">📊</div>
-        <h3>Pipeline on autopilot</h3>
-        <p>Visual pipelines update themselves as conversations happen. See exactly which deals are hot and where revenue is stuck.</p>
-      </div>
-      <div class="feat">
-        <div class="ico">🔌</div>
-        <h3>Lead-conversion API</h3>
-        <p>A clean REST API connects Klozent to Meta, Google, your website, and any tool — capture leads from anywhere in real time.</p>
-      </div>
-      <div class="feat">
-        <div class="ico">🌍</div>
-        <h3>Built to scale globally</h3>
-        <p>Multi-user, multi-currency, multi-language ready. Run one team or a hundred across any market from a single dashboard.</p>
-      </div>
+      <div class="feat"><div class="ico">⚡</div><h3>Auto lead conversion</h3><p>Leads from your ads, forms, and site flow in via API and get qualified, scored, and routed instantly — no manual entry, no cold leads going stale.</p></div>
+      <div class="feat"><div class="ico">💬</div><h3>WhatsApp automation</h3><p>Trigger instant WhatsApp replies, drip follow-ups, and reminders. Meet buyers on the channel they actually open — automatically.</p></div>
+      <div class="feat"><div class="ico">🤖</div><h3>AI that closes</h3><p>The AI drafts replies, suggests the next best action, and nudges deals forward 24/7 so nothing slips through the cracks.</p></div>
+      <div class="feat"><div class="ico">📊</div><h3>Pipeline on autopilot</h3><p>Visual pipelines update themselves as conversations happen. See exactly which deals are hot and where revenue is stuck.</p></div>
+      <div class="feat"><div class="ico">🔌</div><h3>Lead-conversion API</h3><p>A clean REST API connects Klozent to Meta, Google, your website, and any tool — capture leads from anywhere in real time.</p></div>
+      <div class="feat"><div class="ico">🌍</div><h3>Built to scale globally</h3><p>Multi-user, multi-currency, multi-language ready. Run one team or a hundred across any market from a single dashboard.</p></div>
     </div>
   </div>
 </section>
@@ -181,51 +66,28 @@
     <p class="eyebrow">How it works</p>
     <h2 class="h2">Lead in. Deal klozed.</h2>
     <p class="lead">Three steps from a fresh lead to a signed customer — most of it automatic.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Capture</h3><p>Connect your ads, forms, and website. Every new lead lands in Klozent the instant it's created — through the API or native integrations.</p></div>
-      <div class="step"><div class="n">2</div><h3>Engage</h3><p>Klozent fires off instant WhatsApp + email follow-ups, qualifies the lead with AI, and books the conversation while interest is hot.</p></div>
-      <div class="step"><div class="n">3</div><h3>Close</h3><p>Your team gets warm, ready-to-buy deals with full context. The AI keeps nudging until it's won — then logs it automatically.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="why">
-  <div class="wrap">
-    <p class="eyebrow">Why Klozent</p>
-    <h2 class="h2">Other CRMs store data. Klozent closes deals.</h2>
-    <p class="lead">Legacy tools make you do the follow-up. Klozent's AI does it for you — that's the difference between a database and a closing machine.</p>
     <div class="grid">
-      <div class="feat"><h3>5× faster follow-up</h3><p>Respond to every lead in seconds, not hours. Speed-to-lead is the #1 driver of conversion — Klozent never sleeps.</p></div>
-      <div class="feat"><h3>Zero leads lost</h3><p>Every inquiry is captured, tracked, and chased automatically. No more leads buried in an inbox or a spreadsheet.</p></div>
-      <div class="feat"><h3>Up and running fast</h3><p>No bloated setup or expensive consultants. Connect your channels and start closing the same day.</p></div>
+      <div class="feat"><div class="ico">1</div><h3>Capture</h3><p>Connect your ads, forms, and website. Every new lead lands in Klozent the instant it's created.</p></div>
+      <div class="feat"><div class="ico">2</div><h3>Engage</h3><p>Klozent fires instant WhatsApp + email follow-ups, qualifies with AI, and books the conversation while interest is hot.</p></div>
+      <div class="feat"><div class="ico">3</div><h3>Close</h3><p>Your team gets warm, ready-to-buy deals with full context. The AI keeps nudging until it's won.</p></div>
     </div>
   </div>
 </section>
 
-<div class="cta" id="demo">
+<div class="cta">
   <h2>Ready to let AI close your deals?</h2>
   <p>See Klozent convert your leads live. Book a free demo and we'll set it up around your sales process.</p>
   <div class="cta-row">
-    <a href="#" class="btn btn-primary">Book a free demo →</a>
+    <a href="/contact.html" class="btn btn-primary">Book a free demo →</a>
     <a href="https://wa.me/919529622968" class="btn btn-wa">💬 Chat on WhatsApp</a>
   </div>
 </div>
 
 <footer>
   <div class="wrap foot">
-    <div class="logo">
-      <span class="mark" style="width:32px;height:32px;border-radius:9px">
-        <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
-          <g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/>
-          </g>
-          <path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/>
-        </svg>
-      </span>
-      <span class="brandtype" style="font-size:18px">Klozent</span>
-    </div>
+    <a class="logo" href="/"><span class="mark" style="width:32px;height:32px;border-radius:9px"><svg width="32" height="32" viewBox="0 0 120 120" fill="none"><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/></g><path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/></svg></span><span class="brandtype" style="font-size:18px">Klozent</span></a>
     <div>© 2026 Klozent · The AI CRM that closes for you</div>
-    <div style="display:flex;gap:22px"><a href="#features">Features</a><a href="#demo">Demo</a><a href="mailto:hello@klozent.ai">hello@klozent.ai</a></div>
+    <div class="foot-links"><a href="/features.html">Features</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
   </div>
 </footer>
 
