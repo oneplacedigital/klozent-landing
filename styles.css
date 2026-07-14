@@ -173,10 +173,16 @@ footer{border-top:1px solid var(--line);padding:46px 0;margin-top:20px}
 
 /* Rotating headline words */
 .rotator{display:inline-block;position:relative;text-align:left;vertical-align:bottom;min-height:1.06em}
+/* The rotator wrapper must NOT clip a gradient to its text: background-clip:text on a
+   parent clips to ALL descendant glyphs at once, painting the six stacked words as one
+   unreadable mass. Keep the gradient on the individual word spans only. */
+.rotator.accent{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor}
 .rot-words{display:inline-grid}
-.rot-words>span{grid-area:1/1;opacity:0;transform:translateY(0.6em);white-space:nowrap;transition:opacity .45s ease,transform .45s ease;background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradmove 6s ease infinite}
-.rot-words>span.rot-in{opacity:1;transform:translateY(0)}
-.rot-words>span.rot-out{opacity:0;transform:translateY(-0.6em)}
+/* Hide inactive words with visibility, NOT opacity: Chrome does not apply opacity to
+   -webkit-background-clip:text elements, so opacity:0 leaves them fully painted. */
+.rot-words>span{grid-area:1/1;visibility:hidden;transform:translateY(0.5em);white-space:nowrap;transition:transform .4s ease,visibility 0s linear .4s;background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradmove 6s ease infinite}
+.rot-words>span.rot-in{visibility:visible;transform:translateY(0);transition:transform .4s ease,visibility 0s}
+.rot-words>span.rot-out{visibility:hidden;transform:translateY(-0.5em);transition:transform .4s ease,visibility 0s}
 
 /* Hero entrance */
 .page-hero .pill{animation:fadeup .7s ease both}
