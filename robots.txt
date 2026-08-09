@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /data-deletion.html
+
+Sitemap: https://klozent.ai/sitemap.xml
