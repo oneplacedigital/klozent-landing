@@ -4,17 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book a Demo — Klozent</title>
-<meta name="description" content="Book a free Klozent demo or talk to our team. See the AI CRM close your leads live.">
+<meta name="description" content="Book a free Klozent demo or talk to our team in Nashik. See the AI WhatsApp CRM close your leads live.">
 <link rel="icon" href="/klozent-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<style>
+  .form-msg{border-radius:12px;padding:16px 20px;margin-bottom:18px;font-size:15px;display:none;line-height:1.6}
+  .form-msg.ok{display:block;background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.4);color:#065F46}
+  .form-msg.err{display:block;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.35);color:#7F1D1D}
+  .form-msg b{display:block;margin-bottom:4px;font-size:16px}
+  .reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+  .reach .card2{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;background:rgba(255,255,255,.04)}
+  .reach h4{margin:0 0 8px;font-size:15px;font-weight:700}
+  .reach p{margin:0;font-size:14px;line-height:1.65;opacity:.82}
+  .reach a{color:var(--blue2,#2563EB);text-decoration:none}
+  .reach a:hover{text-decoration:underline}
+  .req{color:#DC2626}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="/"><span class="mark"><svg width="40" height="40" viewBox="0 0 120 120" fill="none"><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/></g><path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/></svg></span><span class="brandtype">Klozent</span></a>
-  <nav class="navlinks"><a href="/features.html">Features</a><a href="/index.html#industries">Solutions</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/contact.html" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Book a demo</a></nav>
+  <nav class="navlinks"><a href="/features.html">Features</a><a href="/index.html#industries">Solutions</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://app.klozent.ai/register" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Start free trial</a></nav>
 </div></header>
 
 <section class="page-hero" style="padding-bottom:20px">
@@ -27,40 +40,180 @@
 
 <section class="block" style="padding-top:10px">
   <div class="wrap">
-    <form class="form" action="https://formsubmit.co/hello@klozent.ai" method="POST">
-      <label for="name">Full name</label>
+
+    <div id="formOk" class="form-msg"></div>
+    <div id="formErr" class="form-msg"></div>
+
+    <form class="form" id="demoForm" novalidate>
+      <label for="name">Full name <span class="req">*</span></label>
       <input id="name" name="name" type="text" placeholder="Your name" required>
+
+      <label for="whatsapp">WhatsApp number <span class="req">*</span></label>
+      <input id="whatsapp" name="whatsapp" type="tel" placeholder="98220 11000" required>
+
       <label for="email">Work email</label>
-      <input id="email" name="email" type="email" placeholder="you@company.com" required>
+      <input id="email" name="email" type="email" placeholder="you@company.com">
+
       <label for="company">Company</label>
       <input id="company" name="company" type="text" placeholder="Company name">
-      <label for="whatsapp">WhatsApp number</label>
-      <input id="whatsapp" name="whatsapp" type="tel" placeholder="+1 555 000 0000">
+
+      <label for="city">City</label>
+      <input id="city" name="city" type="text" placeholder="Nashik">
+
       <label for="industry">Industry</label>
       <select id="industry" name="industry">
         <option>Education &amp; Coaching</option><option>Real Estate</option><option>Healthcare &amp; Clinics</option><option>Agency &amp; Services</option><option>Finance &amp; Insurance</option><option>Automotive</option><option>Other</option>
       </select>
+
       <label for="leads">Roughly how many leads per month?</label>
       <select id="leads" name="monthly_leads">
         <option>Under 500</option><option>500–2,000</option><option>2,000–10,000</option><option>10,000+</option>
       </select>
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <!-- honeypot: bots fill everything, humans never see this -->
+      <input type="text" id="_hp" name="_hp" style="display:none" tabindex="-1" autocomplete="off">
+
       <label for="msg">What would you like to automate?</label>
       <textarea id="msg" name="message" rows="4" placeholder="e.g. WhatsApp follow-ups for Meta + Google leads"></textarea>
-      <button type="submit" class="btn btn-primary">Request my demo →</button>
+
+      <button type="submit" id="submitBtn" class="btn btn-primary">Request my demo →</button>
     </form>
+
     <div class="cta-row" style="margin-top:26px">
       <a href="https://wa.me/919529622968" class="btn btn-wa">💬 Chat on WhatsApp</a>
-      <a href="mailto:hello@klozent.ai" class="btn btn-ghost">✉️ hello@klozent.ai</a>
+      <a href="mailto:oneplacedigitalacademy@gmail.com" class="btn btn-ghost">✉️ Email us</a>
     </div>
     <p class="micro" style="text-align:center">We typically reply within a few hours on business days.</p>
+
+    <div class="reach">
+      <div class="card2">
+        <h4>📍 Visit us</h4>
+        <p>
+          <strong>OnePlace Digital Academy</strong><br>
+          Soham Complex, Patil Lane No. 3,<br>
+          College Road, above Namco Bank,<br>
+          behind Hot Chips,<br>
+          Nashik, Maharashtra 422005, India
+        </p>
+      </div>
+      <div class="card2">
+        <h4>📞 Talk to us</h4>
+        <p>
+          Phone: <a href="tel:+918818818950">+91 88188 18950</a><br>
+          WhatsApp: <a href="https://wa.me/919529622968">+91 95296 22968</a><br>
+          Email: <a href="mailto:oneplacedigitalacademy@gmail.com">oneplacedigitalacademy@gmail.com</a>
+        </p>
+      </div>
+      <div class="card2">
+        <h4>🕒 Office hours</h4>
+        <p>
+          Monday – Saturday<br>
+          9:00 AM – 7:00 PM IST<br>
+          Sunday closed
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer><div class="wrap foot">
   <a class="logo" href="/"><span class="mark" style="width:32px;height:32px;border-radius:9px"><svg width="32" height="32" viewBox="0 0 120 120" fill="none"><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/></g><path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/></svg></span><span class="brandtype" style="font-size:18px">Klozent</span></a>
-  <div>© 2026 Klozent · The AI CRM that closes for you</div>
+  <div>© 2026 Klozent · by OnePlace Digital Academy, Nashik</div>
   <div class="foot-links"><a href="/features.html">Features</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
 </div></footer>
+
+<script>
+/*
+ * Demo requests go straight into the Klozent CRM as a lead — the same public
+ * capture endpoint we hand to clients for their own websites. It replaced a
+ * formsubmit.co address nobody was watching, so enquiries now land where they
+ * are actually worked: Leads, with an activity trail and the full form answers
+ * in the notes.
+ */
+(function(){
+  'use strict';
+
+  var ENDPOINT = 'https://oneplace-api.onrender.com/api/v1/public/leads/klozent-oo40';
+
+  var form = document.getElementById('demoForm');
+  var btn  = document.getElementById('submitBtn');
+  var ok   = document.getElementById('formOk');
+  var err  = document.getElementById('formErr');
+
+  function show(el, html){
+    el.innerHTML = html;
+    el.className = 'form-msg ' + (el === ok ? 'ok' : 'err');
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  function hide(){ ok.className = 'form-msg'; err.className = 'form-msg'; }
+
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    hide();
+
+    var name  = val('name');
+    var phone = val('whatsapp');
+
+    if (name.length < 2)  return show(err, '<b>Please enter your name</b>We need something to call you.');
+    // Meta and the CRM both want a real, dialable number.
+    if (phone.replace(/\D/g,'').length < 10)
+      return show(err, '<b>Please enter a valid WhatsApp number</b>10 digits, so we can actually reach you.');
+
+    // Everything the form asks that the lead schema has no column for goes into
+    // notes — the counsellor sees the full picture on the lead, not a fragment.
+    var extra = [];
+    if (val('company'))  extra.push('Company: ' + val('company'));
+    if (val('industry')) extra.push('Industry: ' + val('industry'));
+    if (val('leads'))    extra.push('Monthly leads: ' + val('leads'));
+    if (val('msg'))      extra.push('Wants to automate: ' + val('msg'));
+
+    var payload = {
+      fullName: name,
+      phone: phone,
+      email: val('email') || '',
+      city: val('city') || '',
+      message: extra.join('\n'),
+      sourceDetail: 'klozent.ai — Book a demo',
+      _hp: val('_hp')
+    };
+
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Sending…';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json().then(function(b){ return { status:r.status, body:b }; }); })
+    .then(function(res){
+      if (res.status >= 200 && res.status < 300 && res.body && res.body.success){
+        form.style.display = 'none';
+        show(ok,
+          '<b>Got it — your demo request is in. ✅</b>' +
+          'Thanks ' + name.split(' ')[0] + '. Our team will WhatsApp you on ' + phone +
+          ' within a few working hours to set up a time. ' +
+          'In a hurry? <a href="https://wa.me/919529622968" style="color:inherit;text-decoration:underline">Message us on WhatsApp</a> right now.');
+      } else {
+        throw new Error((res.body && res.body.message) || 'Unexpected response');
+      }
+    })
+    .catch(function(){
+      // Never strand a lead on a network hiccup — hand them a channel that works.
+      show(err,
+        '<b>That did not go through</b>' +
+        'Sorry — something went wrong on our side. Please ' +
+        '<a href="https://wa.me/919529622968" style="color:inherit;text-decoration:underline">message us on WhatsApp</a> ' +
+        'or email <a href="mailto:oneplacedigitalacademy@gmail.com" style="color:inherit;text-decoration:underline">oneplacedigitalacademy@gmail.com</a> ' +
+        'and we will pick it up straight away.');
+      btn.disabled = false;
+      btn.textContent = original;
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,82 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing — Klozent</title>
-<meta name="description" content="Simple, scalable pricing for the Klozent AI CRM. Start free, upgrade as you grow. Plans for solo founders, growing teams, and agencies.">
+<title>Pricing — Klozent | WhatsApp CRM from ₹999/month</title>
+<meta name="description" content="Klozent AI CRM pricing in Indian Rupees. Starter ₹999, Growth ₹1,999, Pro ₹3,999 per month. 14-day free trial, no card needed. Pay yearly and get 2 months free.">
 <link rel="icon" href="/klozent-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<style>
+  /* Monthly / yearly switch — the only new UI on this page. */
+  .term-switch{display:flex;justify-content:center;gap:6px;margin:0 auto 30px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;padding:5px;width:max-content}
+  .term-switch button{
+    border:0;background:transparent;color:inherit;font:inherit;font-weight:600;
+    padding:9px 22px;border-radius:999px;cursor:pointer;opacity:.7;font-size:14.5px;
+    display:flex;align-items:center;gap:8px;transition:all .18s
+  }
+  .term-switch button.on{background:var(--blue2,#2563EB);color:#fff;opacity:1}
+  .term-switch .save{font-size:11px;font-weight:700;background:rgba(34,211,238,.22);
+    color:#22D3EE;padding:2px 8px;border-radius:99px}
+  .term-switch button.on .save{background:rgba(255,255,255,.25);color:#fff}
+  /* styles.css sets `.plan .price span` small+muted for the "/mo" suffix.
+     The amount now lives in its own span too, so restore its full weight. */
+  .plan .price span[data-price]{font-size:inherit;font-weight:800;color:inherit;letter-spacing:-1px}
+  .plan .price .permo{font-size:15px;font-weight:500}
+  .price-sub{font-size:13px;opacity:.7;margin-top:-6px;margin-bottom:14px}
+  .price-save{font-size:12.5px;color:#059669;font-weight:650;margin-top:-4px;margin-bottom:12px;min-height:18px}
+  .plan.popular .price-save{color:#22D3EE}
+  .trial-strip{
+    text-align:center;max-width:660px;margin:0 auto 26px;padding:13px 20px;
+    border-radius:12px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.28);
+    font-size:14.5px;font-weight:550
+  }
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="/"><span class="mark"><svg width="40" height="40" viewBox="0 0 120 120" fill="none"><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/></g><path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/></svg></span><span class="brandtype">Klozent</span></a>
-  <nav class="navlinks"><a href="/features.html">Features</a><a href="/index.html#industries">Solutions</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/contact.html" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Book a demo</a></nav>
+  <nav class="navlinks"><a href="/features.html">Features</a><a href="/index.html#industries">Solutions</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://app.klozent.ai/register" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Start free trial</a></nav>
 </div></header>
 
 <section class="page-hero">
   <div class="wrap">
     <span class="pill"><span class="dot"></span> Pricing</span>
     <h1 class="title">Simple pricing that<br><span class="accent">scales with you.</span></h1>
-    <p class="subtitle">Start free. Upgrade when you're closing more. No setup fees, no long contracts — cancel anytime.</p>
+    <p class="subtitle">Every plan starts with a 14-day free trial — no card, no approval wait, log in the moment you sign up. No setup fees and no lock-in.</p>
   </div>
 </section>
 
 <section class="block" style="padding-top:20px">
   <div class="wrap">
+
+    <div class="trial-strip">
+      🎉 <strong>14 days free on every plan.</strong> Full features from minute one — pay only if it works for you.
+    </div>
+
+    <div class="term-switch" role="tablist" aria-label="Billing term">
+      <button id="tabMonthly" class="on" role="tab" aria-selected="true" onclick="setTerm('monthly')">Monthly</button>
+      <button id="tabYearly" role="tab" aria-selected="false" onclick="setTerm('yearly')">Yearly <span class="save">2 months free</span></button>
+    </div>
+
     <div class="pricing">
       <div class="plan">
         <span class="tag">Starter</span>
         <h3>Starter</h3>
-        <div class="price">$29<span>/mo</span></div>
-        <p class="desc">For solo founders and small teams getting their first leads in order.</p>
+        <div class="price"><span data-price="STARTER">₹999</span><span class="permo" data-permo>/month</span></div>
+        <div class="price-sub" data-sub="STARTER">Billed monthly · + 18% GST</div>
+        <div class="price-save" data-save="STARTER"></div>
+        <p class="desc">For a solo owner or a two-person desk getting off spreadsheets.</p>
         <ul>
-          <li>1 user</li>
-          <li>Up to 1,000 leads/mo</li>
-          <li>WhatsApp + email automation</li>
-          <li>AI lead scoring</li>
-          <li>Visual pipeline + My Day tasks</li>
-          <li>Lead capture forms</li>
-          <li>CSV import &amp; dedupe</li>
+          <li>WhatsApp Business API on your own number</li>
+          <li>2 team logins</li>
+          <li>2,000 contacts</li>
+          <li>Shared team inbox</li>
+          <li>Lead capture forms + Meta Lead Ads</li>
+          <li>Broadcasts and message templates</li>
+          <li>Email support</li>
         </ul>
-        <a href="/contact.html" class="btn btn-ghost">Start free trial</a>
+        <a href="https://app.klozent.ai/register" class="btn btn-ghost">Start free trial</a>
       </div>
+
       <div class="plan popular">
         <span class="tag">Most popular</span>
         <h3>Growth</h3>
-        <div class="price">$79<span>/mo</span></div>
-        <p class="desc">For growing sales teams that live and die by follow-up speed.</p>
+        <div class="price"><span data-price="GROWTH">₹1,999</span><span class="permo" data-permo>/month</span></div>
+        <div class="price-sub" data-sub="GROWTH">Billed monthly · + 18% GST</div>
+        <div class="price-save" data-save="GROWTH"></div>
+        <p class="desc">For a sales team running ads that needs follow-up on autopilot.</p>
         <ul>
-          <li>Up to 5 users</li>
-          <li>Up to 10,000 leads/mo</li>
           <li>Everything in Starter</li>
-          <li>Meta + Google lead capture</li>
-          <li>WhatsApp team inbox</li>
-          <li>AI reply suggestions</li>
-          <li>Workflows + drip sequences</li>
-          <li>Team performance dashboards</li>
-        </ul>
-        <a href="/contact.html" class="btn btn-primary">Book a demo →</a>
-      </div>
-      <div class="plan">
-        <span class="tag">Agency</span>
-        <h3>Agency</h3>
-        <div class="price">$199<span>/mo</span></div>
-        <p class="desc">For agencies and multi-brand businesses managing many pipelines.</p>
-        <ul>
-          <li>Unlimited users</li>
-          <li>Unlimited leads</li>
-          <li>Everything in Growth</li>
-          <li>Multi-workspace + license keys</li>
-          <li>Multi-currency & language</li>
+          <li>7 team logins</li>
+          <li>15,000 contacts</li>
+          <li>Automated drip and follow-up workflows</li>
+          <li>Segments and saved audiences</li>
+          <li>Pipeline, tasks and reminders</li>
+          <li>WhatsApp + email campaigns together</li>
           <li>Priority support</li>
-          <li>Onboarding assistance</li>
         </ul>
-        <a href="/contact.html" class="btn btn-ghost">Talk to sales</a>
+        <a href="https://app.klozent.ai/register" class="btn btn-primary">Start free trial →</a>
+      </div>
+
+      <div class="plan">
+        <span class="tag">Pro</span>
+        <h3>Pro</h3>
+        <div class="price"><span data-price="PRO">₹3,999</span><span class="permo" data-permo>/month</span></div>
+        <div class="price-sub" data-sub="PRO">Billed monthly · + 18% GST</div>
+        <div class="price-save" data-save="PRO"></div>
+        <p class="desc">For agencies and multi-branch businesses running serious volume.</p>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Unlimited team logins</li>
+          <li>Unlimited contacts</li>
+          <li>AI lead scoring and reply suggestions</li>
+          <li>Custom fields and custom pipelines</li>
+          <li>Full analytics and revenue reporting</li>
+          <li>Onboarding call + WhatsApp support line</li>
+        </ul>
+        <a href="https://app.klozent.ai/register" class="btn btn-ghost">Start free trial</a>
       </div>
     </div>
-    <p class="micro" style="text-align:center;margin-top:24px">Prices in USD, billed monthly. Annual billing saves 20%. Need a custom plan? <a href="/contact.html" style="color:var(--blue2)">Contact us</a>.</p>
+
+    <p class="micro" style="text-align:center;margin-top:24px">
+      Prices in INR, exclusive of 18% GST. Pay by UPI, card, net banking or wallet — your account extends itself the moment the payment lands.
+      Need something larger? <a href="/contact.html" style="color:var(--blue2)">Talk to us</a>.
+    </p>
   </div>
 </section>
 
@@ -87,24 +136,70 @@
     <p class="eyebrow">Questions</p>
     <h2 class="h2">Pricing FAQ</h2>
     <div class="grid-2" style="margin-top:30px">
-      <div class="feat"><h3>Is there a free trial?</h3><p>Yes. Start on any plan with a free trial — no credit card required to begin.</p></div>
-      <div class="feat"><h3>Can I change plans later?</h3><p>Anytime. Upgrade or downgrade in a click; changes are prorated.</p></div>
-      <div class="feat"><h3>Do you charge for WhatsApp messages?</h3><p>Klozent doesn't add a markup. You pay Meta's standard conversation rates directly through your own WhatsApp account.</p></div>
-      <div class="feat"><h3>Which payment methods work?</h3><p>All major cards and international payment options. Agency plans can be invoiced.</p></div>
+      <div class="feat"><h3>Is there really a free trial?</h3><p>Yes — 14 days, every feature unlocked, and no card required. Your workspace opens the moment you sign up; there is no approval queue to wait in.</p></div>
+      <div class="feat"><h3>Can I change plans later?</h3><p>Anytime. Upgrade or downgrade whenever you like, and days you have already paid for are always carried forward — never wiped.</p></div>
+      <div class="feat"><h3>Do you charge for WhatsApp messages?</h3><p>No, and we never mark them up. WhatsApp message charges are set by Meta and billed to you directly on your own WhatsApp Business account. In India that is roughly ₹0.86 per marketing message and about ₹0.115 for utility messages — replies inside the 24-hour customer window are free.</p></div>
+      <div class="feat"><h3>Which payment methods work?</h3><p>UPI, credit and debit cards, net banking and wallets. You get a payment link, you pay, and the account unlocks by itself — no waiting on us.</p></div>
+      <div class="feat"><h3>What does yearly billing save?</h3><p>Two months. A year is charged as ten months, so Growth works out at ₹19,990 instead of ₹23,988 for the same twelve months.</p></div>
+      <div class="feat"><h3>Do I need GST registration to buy?</h3><p>No. GST is added on top of the plan price and shown separately on your receipt, whether or not you are registered.</p></div>
     </div>
   </div>
 </section>
 
 <div class="cta">
-  <h2>Not sure which plan fits?</h2>
-  <p>Book a quick demo and we'll recommend the right plan for your team and volume.</p>
-  <div class="cta-row"><a href="/contact.html" class="btn btn-primary">Book a free demo →</a><a href="https://wa.me/919529622968" class="btn btn-wa">💬 Chat on WhatsApp</a></div>
+  <h2>Start free, decide later.</h2>
+  <p>Fourteen days with everything switched on. If it does not win you business, walk away — no card was ever taken.</p>
+  <div class="cta-row"><a href="https://app.klozent.ai/register" class="btn btn-primary">Start my free trial →</a><a href="https://wa.me/919529622968" class="btn btn-wa">💬 Chat on WhatsApp</a></div>
 </div>
 
 <footer><div class="wrap foot">
   <a class="logo" href="/"><span class="mark" style="width:32px;height:32px;border-radius:9px"><svg width="32" height="32" viewBox="0 0 120 120" fill="none"><g stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="34" x2="42" y2="86"/><line x1="42" y1="62" x2="80" y2="34"/><line x1="42" y1="58" x2="80" y2="86"/></g><path d="M90 30 L93.5 38 L101.5 41.5 L93.5 45 L90 53 L86.5 45 L78.5 41.5 L86.5 38 Z" fill="#fff"/></svg></span><span class="brandtype" style="font-size:18px">Klozent</span></a>
-  <div>© 2026 Klozent · The AI CRM that closes for you</div>
+  <div>© 2026 Klozent · by OnePlace Digital Academy, Nashik</div>
   <div class="foot-links"><a href="/features.html">Features</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
 </div></footer>
+
+<script>
+/* Prices mirror packages/types/src/plans.ts — one price list, two surfaces.
+   A year is charged as ten months (ANNUAL_MONTHS_CHARGED = 10). */
+(function(){
+  var MONTHS_CHARGED = 10;
+  var PLANS = { STARTER: 999, GROWTH: 1999, PRO: 3999 };
+
+  function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+  window.setTerm = function(term){
+    var yearly = term === 'yearly';
+    document.getElementById('tabMonthly').classList.toggle('on', !yearly);
+    document.getElementById('tabYearly').classList.toggle('on', yearly);
+    document.getElementById('tabMonthly').setAttribute('aria-selected', String(!yearly));
+    document.getElementById('tabYearly').setAttribute('aria-selected', String(yearly));
+
+    Object.keys(PLANS).forEach(function(id){
+      var monthly = PLANS[id];
+      var priceEl = document.querySelector('[data-price="' + id + '"]');
+      var subEl   = document.querySelector('[data-sub="' + id + '"]');
+      var saveEl  = document.querySelector('[data-save="' + id + '"]');
+
+      var permoEl = priceEl.parentElement.querySelector('[data-permo]');
+
+      if (yearly){
+        var yearTotal = monthly * MONTHS_CHARGED;
+        priceEl.textContent = inr(yearTotal);
+        permoEl.textContent = '/year';
+        subEl.textContent = 'Billed yearly · + 18% GST';
+        saveEl.textContent = 'Works out at ' + inr(Math.round(yearTotal / 12))
+          + '/month — you save ' + inr(monthly * 12 - yearTotal);
+      } else {
+        priceEl.textContent = inr(monthly);
+        permoEl.textContent = '/month';
+        subEl.textContent = 'Billed monthly · + 18% GST';
+        saveEl.textContent = '';
+      }
+    });
+  };
+
+  setTerm('monthly');
+})();
+</script>
 </body>
 </html>
